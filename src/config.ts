@@ -54,7 +54,7 @@ export const SITE = {
  * clearly and share one author entity to keep the authority consolidated.
  */
 export const MAIN_SITE = {
-  url: 'https://www.msdevbuild.com',
+  url: 'https://msdevbuild.com',
   label: 'msdevbuild.com',
 } as const;
 

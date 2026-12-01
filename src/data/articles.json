@@ -1,7 +1,7 @@
 {
-  "source": "https://www.msdevbuild.com/feeds/posts/default",
+  "source": "https://msdevbuild.blogspot.com/feeds/posts/default",
   "blogTitle": "MSDEVBUILD",
-  "syncedAt": "2026-08-10T04:27:36.262Z",
+  "syncedAt": "2026-12-01T06:29:18.387Z",
   "count": 236,
   "posts": [
     {
@@ -332,7 +332,7 @@
       ],
       "excerpt": "Xamarin was released 10 years before, it has helped many developers to develop mobile apps with multi-platform with native feel but now it’s time to say goodbye to Xamarin and happily…",
       "image": "https://lh4.googleusercontent.com/-pD_FL9_qSwICNXGILslwyONsbE1CcjWdexk2aaX35mz8o0JxBvLZxrsQ_LnKrGOBwddU55fQMO5dmf2LcuuOIx2UCX2z_niZY-XUth7N1LNBd9YKcQfPl55TseyIkpnh-W8F4XQLQg8zP904w=w640",
-      "comments": 85
+      "comments": 84
     },
     {
       "title": "Microsoft Azure : Setup new Active Directory B2C tenant",

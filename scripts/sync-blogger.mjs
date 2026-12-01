@@ -18,7 +18,17 @@ import { writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const FEED = 'https://www.msdevbuild.com/feeds/posts/default';
+/**
+ * Read from the blog's permanent Blogger address, not its custom domain.
+ * www.msdevbuild.com is moving from Blogger to GitHub Pages (the new home
+ * site), so the feed can't be fetched from there. msdevbuild.blogspot.com
+ * always reaches the blog: it serves the feed itself, or redirects to
+ * whatever custom domain Blogger is set to. The post links inside the feed
+ * always use Blogger's current address, so /articles follows the posts to
+ * their new home on the next sync with no further change here.
+ * Override with BLOGGER_FEED=... if the blog ever moves again.
+ */
+const FEED = process.env.BLOGGER_FEED || 'https://msdevbuild.blogspot.com/feeds/posts/default';
 const PAGE_SIZE = 150;
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'articles.json');
 
@@ -108,8 +118,12 @@ async function main() {
 
   const posts = entries
     .map((entry) => {
-      const url = (entry.link ?? []).find((l) => l.rel === 'alternate')?.href;
-      if (!url) return null;
+      const href = (entry.link ?? []).find((l) => l.rel === 'alternate')?.href;
+      if (!href) return null;
+      // Blogger builds links from the address the request reached, and the
+      // blogspot redirect lands on plain http. Every Blogger address serves
+      // https, so never publish an http link.
+      const url = href.replace(/^http:\/\//, 'https://');
 
       return {
         title: text(entry.title),

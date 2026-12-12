@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import SiteLive from '@msdevbuild/config/components/SiteLive.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppLaunchRedirect from '../components/AppLaunchRedirect.astro';
@@ -53,7 +54,7 @@ const schema = [
     name: SITE.title,
     description: SITE.description,
     url: SITE.url,
-    author: { '@id': `${SITE.url}/#person` },
+    author: { '@id': ENTITY.personId },
     blogPost: posts.slice(0, 10).map((p) => ({
       '@type': 'BlogPosting',
       headline: p.data.title,

@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShareRow from '../components/ShareRow.astro';
 import PlatformSteps from '../components/PlatformSteps.astro';
@@ -75,7 +76,7 @@ const schema = [
     browserRequirements: 'Requires a modern browser with service worker support',
     installUrl,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    author: { '@id': `${SITE.url}/#person` },
+    author: { '@id': ENTITY.personId },
     isPartOf: { '@id': `${SITE.url}/#website` },
   },
   {

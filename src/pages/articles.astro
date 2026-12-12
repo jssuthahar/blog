@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdUnit from '../components/AdUnit.astro';
 import GlassCarousel from '../components/GlassCarousel.astro';
@@ -158,7 +159,7 @@ const schema = [
     '@id': `${SITE.url}/articles#page`,
     name: `Technical articles by ${AUTHOR.name}`,
     description: `Technical articles by ${AUTHOR.name} on Azure, AI, GitHub Copilot, .NET, Flutter, Python, Firebase, and modern software architecture.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
     isPartOf: { '@id': `${SITE.url}/#website` },
   },
 ];

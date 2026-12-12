@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdUnit from '../components/AdUnit.astro';
 import { SITE, AUTHOR, MAIN_SITE, FIREBASE, BOOKING, ADSENSE_SLOT_DISPLAY } from '../config';
@@ -50,7 +51,7 @@ const schema = [
     '@id': `${SITE.url}/contact#page`,
     name: `Contact ${AUTHOR.name}`,
     description: `Get in touch with ${AUTHOR.name} about speaking invitations, community events, or the blog.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
   },
 ];
 ---

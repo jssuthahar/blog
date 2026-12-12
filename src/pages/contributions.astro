@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContributionTimeline from '../components/ContributionTimeline.astro';
@@ -161,7 +162,7 @@ const schema = [
     '@type': 'CollectionPage',
     '@id': `${SITE.url}/contributions#page`,
     name: `Community contribution record — ${AUTHOR.name}`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
     description: `A dated record of ${items.length} public contributions by ${AUTHOR.name} across writing, speaking, open source, and community work.`,
   },
 ];

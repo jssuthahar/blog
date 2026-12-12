@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, AUTHOR } from '../config';
 
@@ -15,7 +16,7 @@ const schema = [
     '@id': `${SITE.url}/privacy#page`,
     name: `Privacy Policy — ${SITE.title}`,
     description: `How ${SITE.title} handles cookies, analytics, advertising, and the content published on this blog.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
     isPartOf: { '@id': `${SITE.url}/#website` },
   },
 ];

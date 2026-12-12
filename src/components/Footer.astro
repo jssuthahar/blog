@@ -1,5 +1,6 @@
 ---
 import { SITE, AUTHOR, MAIN_SITE } from '../config';
+import { BRAND } from '@msdevbuild/config';
 import Avatar from './Avatar.astro';
 import { TOPIC_GROUPS } from '../lib/taxonomy';
 import FollowCTA from './FollowCTA.astro';
@@ -143,6 +144,7 @@ const machineReadable = [
         <span class="site-footer-full">{AUTHOR.jobTitle} · {AUTHOR.location}</span>
       </p>
     </div>
+    <p class="mx-auto max-w-6xl px-4 pb-4 text-xs sm:px-6">{BRAND.independence}</p>
   </div>
 </footer>
 

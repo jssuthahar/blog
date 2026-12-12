@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformSteps from '../components/PlatformSteps.astro';
 import { SITE, IMPACT } from '../config';
@@ -49,7 +50,7 @@ const schema = [
     '@id': `${SITE.url}/share/#page`,
     name: `Help your friends — share ${SITE.title}`,
     description: `Send ${SITE.title} to a friend, a team or a developer community — a ready message in your own words, a QR code, and install steps for every device.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
     isPartOf: { '@id': `${SITE.url}/#website` },
   },
 ];

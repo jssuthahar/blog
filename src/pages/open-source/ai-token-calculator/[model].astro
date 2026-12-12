@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 /**
  * One page per Copilot model: /open-source/ai-token-calculator/<model-slug>/.
  * Every figure is worked out at build time from pricing.ts, so a price change
@@ -79,7 +80,7 @@ const schema = [
     name: title,
     description,
     dateModified: modified,
-    author: { '@id': `${SITE.url}/#person` },
+    author: { '@id': ENTITY.personId },
     isPartOf: { '@id': `${SITE.url}${TOOL}#app` },
   },
   {

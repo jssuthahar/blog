@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassCarousel from '../components/GlassCarousel.astro';
 import type { GlassSlide } from '../lib/carousels';
@@ -43,13 +44,13 @@ const schema = [
   {
     '@type': 'ProfilePage',
     '@id': `${SITE.url}/about#profile`,
-    mainEntity: { '@id': `${SITE.url}/#person` },
+    mainEntity: { '@id': ENTITY.personId },
   },
   // Extends the site-wide Person node with the credential detail that belongs
   // on this page. Both use the same @id, so they merge into one entity.
   {
     '@type': 'Person',
-    '@id': `${SITE.url}/#person`,
+    '@id': ENTITY.personId,
     jobTitle: AUTHOR.jobTitle,
     homeLocation: { '@type': 'Place', name: AUTHOR.location },
     knowsAbout: [...EXPERTISE],

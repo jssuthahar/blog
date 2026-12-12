@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RepoCard from '../components/RepoCard.astro';
 import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
@@ -71,7 +72,7 @@ const schema = [
     '@id': `${SITE.url}/open-source#page`,
     name: `Open source — ${AUTHOR.name}`,
     description: `Public repositories maintained by ${AUTHOR.name}, covering .NET, Xamarin, Azure, and developer tooling.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
   },
 ];
 ---

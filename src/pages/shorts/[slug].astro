@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 /**
  * One short video, understood one stage at a time.
  *
@@ -87,8 +88,8 @@ const schema: Record<string, unknown>[] = [
       datePublished: short.publishedAt.toISOString(),
       dateModified: (short.updatedAt ?? short.publishedAt).toISOString(),
     }),
-    author: { '@id': `${SITE.url}/#person` },
-    publisher: { '@id': `${SITE.url}/#organization` },
+    author: { '@id': ENTITY.personId },
+    publisher: { '@id': ENTITY.orgId },
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@type': 'Thing', name: category.label },
     keywords: short.tags.join(', '),
@@ -117,8 +118,8 @@ const schema: Record<string, unknown>[] = [
       datePublished: short.publishedAt.toISOString(),
       ...(short.updatedAt && { dateModified: short.updatedAt.toISOString() }),
     }),
-    author: { '@id': `${SITE.url}/#person` },
-    publisher: { '@id': `${SITE.url}/#organization` },
+    author: { '@id': ENTITY.personId },
+    publisher: { '@id': ENTITY.orgId },
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@type': 'Thing', name: category.label },
   },

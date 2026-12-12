@@ -1,4 +1,5 @@
 ---
+import { BRAND, ENTITY, orgNode } from '@msdevbuild/config';
 import { SITE_KEYWORDS, TOPIC_LINKS } from '../lib/keywords';
 import { ClientRouter } from 'astro:transitions';
 import BaseHead from '../components/BaseHead.astro';
@@ -12,7 +13,7 @@ import ViewCountLoader from '../components/ViewCountLoader.astro';
 import SiteEngage from '@msdevbuild/config/components/SiteEngage.astro';
 import AskNimbus from '../components/nimbus/AskNimbus.astro';
 import NimbusStage from '../components/nimbus/NimbusStage.astro';
-import { SITE, AUTHOR, MAIN_SITE, EXPERTISE } from '../config';
+import { SITE, AUTHOR, EXPERTISE } from '../config';
 
 interface Props {
   title: string;
@@ -56,7 +57,7 @@ const baseSchema = [
     // so engines and LLMs classify MSDEVBUILD as multi-stack, not .NET-only.
     about: SITE.topics.map((name) => ({ '@type': 'Thing', name })),
     keywords: SITE_KEYWORDS.join(', '),
-    publisher: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': ENTITY.orgId },
     inLanguage: SITE.lang,
     // Sitelinks searchbox. /search already reads `?q=` for a deep link
     // (see search.astro) — this just tells Google that URL shape exists.
@@ -71,30 +72,21 @@ const baseSchema = [
   },
   {
     '@type': 'Person',
-    '@id': `${SITE.url}/#person`,
+    '@id': ENTITY.personId,
     name: AUTHOR.name,
     alternateName: ['Suthahar', 'jssuthahar'],
     description: AUTHOR.bio,
     jobTitle: AUTHOR.jobTitle,
     knowsAbout: [...new Set([...EXPERTISE, ...TOPIC_LINKS.map(({ term }) => term)])],
     award: [...AUTHOR.awards],
-    // The canonical home of the person entity is the main domain, not the
-    // blog subdomain — this is what merges authority across both properties.
-    url: MAIN_SITE.url,
+    // One Person across every MSDEVBUILD site: the author page is its home.
+    url: BRAND.profile,
     image: new URL(AUTHOR.avatar, SITE.url).href,
     sameAs: [...AUTHOR.sameAs],
   },
-  {
-    // MSDEVBUILD as its own entity, founded by the Person. Publisher of the
-    // site and every post, and the home of the brand channels.
-    '@type': 'Organization',
-    '@id': `${SITE.url}/#organization`,
-    name: AUTHOR.alternateName,
-    url: MAIN_SITE.url,
-    logo: new URL('/icon-512.png', SITE.url).href,
-    founder: { '@id': `${SITE.url}/#person` },
-    sameAs: [...AUTHOR.orgSameAs],
-  },
+  // MSDEVBUILD as its own entity, founded by the Person: the shared node from
+  // @msdevbuild/config, identical on www, azure and the author page.
+  orgNode(),
 ];
 ---
 

@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventListCard from '../../components/EventListCard.astro';
 import AdUnit from '../../components/AdUnit.astro';
@@ -62,9 +63,9 @@ const schema = [
     '@id': `${SITE.url}/events#page`,
     name: `Events — ${AUTHOR.name}`,
     description: `Upcoming sessions, webinars, and community events hosted by ${AUTHOR.name}.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
   },
-  ...eventSchema(upcoming, SITE.url, `${SITE.url}/#person`),
+  ...eventSchema(upcoming, SITE.url, ENTITY.personId),
 ];
 ---
 

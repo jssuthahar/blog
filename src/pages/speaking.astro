@@ -1,4 +1,5 @@
 ---
+import { ENTITY } from '@msdevbuild/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EventCard from '../components/EventCard.astro';
 import GlassCarousel from '../components/GlassCarousel.astro';
@@ -70,9 +71,9 @@ const schema = [
     '@id': `${SITE.url}/speaking#page`,
     name: `Speaking — ${AUTHOR.name}`,
     description: `Conference sessions, webinars, and community meetups delivered by ${AUTHOR.name} on Azure, applied AI, and .NET.`,
-    about: { '@id': `${SITE.url}/#person` },
+    about: { '@id': ENTITY.personId },
   },
-  ...eventSchema(upcoming, SITE.url, `${SITE.url}/#person`),
+  ...eventSchema(upcoming, SITE.url, ENTITY.personId),
 ];
 ---
 

@@ -1,0 +1,79 @@
+---
+// A hand-drawn stick-figure scene (tools/skills/stick-scene): one <canvas> that idles quietly
+// and plays one short action when scrolled into view, then again on click or tap.
+// Runtime and scenes live in public/scenes/. The runtime is loaded once per page however many
+// scenes the page holds, and each scene script once; the element waits until its scene registers.
+interface Props {
+  scene: string;
+  label: string;
+  caption?: string;
+  height?: number;
+}
+const { scene, label, caption, height = 230 } = Astro.props;
+---
+
+<figure class="stick-card">
+  <stick-scene scene={scene} play="view" no-font label={label} style={`height:${height}px`}></stick-scene>
+  {caption && <figcaption>{caption} <span class="stick-hint">Tap the scene to replay it.</span></figcaption>}
+</figure>
+
+<script is:inline define:vars={{ scene }}>
+  (function () {
+    var load = function (src) {
+      return new Promise(function (ok) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = ok;
+        s.onerror = ok;
+        document.head.appendChild(s);
+      });
+    };
+    window.__stickRuntime = window.__stickRuntime || load('/scenes/stick.js');
+    window.__stickScenes = window.__stickScenes || {};
+    if (!window.__stickScenes[scene]) {
+      window.__stickScenes[scene] = window.__stickRuntime.then(function () {
+        return load('/scenes/' + scene + '.js');
+      });
+    }
+  })();
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Balsamiq Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/balsamiq-sans-400-latin.woff2') format('woff2');
+  }
+</style>
+
+<style>
+  .stick-card {
+    margin: 1.75rem 0;
+    padding: 0.5rem 0.5rem 0;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    background-color: #fff;
+    background-image: radial-gradient(#e6e6e6 1px, transparent 1.2px);
+    background-size: 14px 14px;
+    overflow: hidden;
+  }
+  .stick-card stick-scene {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+  }
+  .stick-card figcaption {
+    margin: 0;
+    padding: 0.6rem 0.75rem 0.75rem;
+    border-top: 1px solid #efefef;
+    background: #fff;
+    color: #555;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .stick-hint {
+    color: #888;
+  }
+</style>

@@ -38,6 +38,8 @@ export const TOPIC_LINKS: { term: string; href: string }[] = [
   { term: 'Open Source', href: '/open-source/' },
   { term: 'AI Token Calculator', href: '/open-source/ai-token-calculator/' },
   { term: 'Short Videos', href: '/shorts/' },
+  { term: 'Tech Layoffs 2026', href: '/blog/tech-layoffs-2026-legacy-developer-ai-roadmap/' },
+  { term: 'AI Career Roadmap', href: '/blog/tech-layoffs-2026-legacy-developer-ai-roadmap/' },
 ];
 
 /** The default for a page with no keywords of its own. */

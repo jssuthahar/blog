@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MSDEVBUILD//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rag-on-azure-workshop@blog.msdevbuild.com
+DTSTAMP:20261219T124945Z
+DTSTART:20260618T233000
+DTEND:20260619T013000
+SUMMARY:Build a RAG App on Azure — Hands-on Workshop
+DESCRIPTION:A free 2-hour hands-on session building a production-ready RAG pipeline with Azure OpenAI\, Azure AI Search\, and .NET. Bring a laptop.\n\nhttps://blog.msdevbuild.com/events/rag-on-azure-workshop/
+LOCATION:https://teams.microsoft.com/l/meetup-join/placeholder
+URL:https://blog.msdevbuild.com/events/rag-on-azure-workshop/
+END:VEVENT
+END:VCALENDAR

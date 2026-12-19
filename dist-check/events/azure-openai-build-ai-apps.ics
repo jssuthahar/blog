@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MSDEVBUILD//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:azure-openai-build-ai-apps@blog.msdevbuild.com
+DTSTAMP:20261219T124945Z
+DTSTART:20251206T203000
+DTEND:20251206T233000
+SUMMARY:Building AI Apps with Azure OpenAI
+DESCRIPTION:A practical workshop building a chat and retrieval app on Azure OpenAI with .NET — prompts\, embeddings\, and grounding answers in your own data.\n\nhttps://blog.msdevbuild.com/events/azure-openai-build-ai-apps/
+LOCATION:Online
+URL:https://blog.msdevbuild.com/events/azure-openai-build-ai-apps/
+END:VEVENT
+END:VCALENDAR

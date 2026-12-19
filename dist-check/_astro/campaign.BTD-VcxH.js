@@ -1,0 +1,1 @@
+import{c as n}from"./engage.CInv_cci.js";async function c(a){const t=n(),i=await a(t);return!t||i.status!==403?i:a("")}const r=a=>a?{fields:{campaign:{stringValue:a}},paths:["campaign"]}:{fields:{},paths:[]};export{r as c,c as w};

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MSDEVBUILD//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:github-copilot-ai-agent@blog.msdevbuild.com
+DTSTAMP:20261219T124945Z
+DTSTART:20260509T193000
+DTEND:20260509T223000
+SUMMARY:GitHub Copilot AI Agent Deep Dive
+DESCRIPTION:The GitHub Copilot agent in practice — agent mode in VS Code\, assigning issues to the coding agent\, MCP tools\, and reviewing the PRs it opens.\n\nhttps://blog.msdevbuild.com/events/github-copilot-ai-agent/
+LOCATION:Online
+URL:https://blog.msdevbuild.com/events/github-copilot-ai-agent/
+END:VEVENT
+END:VCALENDAR

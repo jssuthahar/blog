@@ -3,6 +3,7 @@ import { ENTITY } from '@msdevbuild/config';
 import SiteLive from '@msdevbuild/config/components/SiteLive.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppLaunchRedirect from '../components/AppLaunchRedirect.astro';
+import ProfilePromo from '@msdevbuild/config/components/ProfilePromo.astro';
 import Newsletter from '../components/Newsletter.astro';
 import SubscribePopup from '../components/SubscribePopup.astro';
 import ShareRow from '../components/ShareRow.astro';
@@ -231,6 +232,9 @@ const schema = [
       </div>
     </section>
   )}
+
+  <!-- ══════════════ Profile and certificate ══════════════ -->
+  <div class="mx-auto max-w-6xl px-4 sm:px-6"><ProfilePromo variant="path" pinned /></div>
 
   <!-- ══════════════ Short videos ══════════════
        Directly after the blog, because it is the same material at a different

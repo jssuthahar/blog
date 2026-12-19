@@ -1,0 +1,1 @@
+import{c as a}from"./install.B-3hvjdk.js";import"./config.YF61dlzf.js";function r(){const o=a();for(const t of document.querySelectorAll(".platform-card"))t.dataset.current=String(t.dataset.platform===o)}r();document.addEventListener("astro:page-load",r);

@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/stage.pAEKq0ah.js","_astro/skins.D53x5Yo6.js","_astro/speech.BE0LbqRL.js","_astro/account.eBhE9WlA.js"])))=>i.map(i=>d[i]);
+import{_ as r}from"./preload-helper.BlTxHScW.js";let i=null;const n=t=>{const e=t.target?.closest?.("[data-nimbus-meet]");e&&(t.stopImmediatePropagation(),t.preventDefault(),(i??=r(()=>import("./stage.pAEKq0ah.js"),__vite__mapDeps([0,1,2,3])).then(o=>{o.mountStage(),document.removeEventListener("click",n,!0)})).then(()=>e.click()))};document.addEventListener("click",n,!0);

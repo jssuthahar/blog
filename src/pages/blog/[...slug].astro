@@ -16,6 +16,7 @@ import CodeCopyButton from '../../components/CodeCopyButton.astro';
 import PostCard from '../../components/PostCard.astro';
 import NextRead from '../../components/NextRead.astro';
 import PostNav from '../../components/PostNav.astro';
+import ProfilePromo from '@msdevbuild/config/components/ProfilePromo.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import SubscribePopup from '../../components/SubscribePopup.astro';
 import Comments from '../../components/Comments.astro';
@@ -423,6 +424,8 @@ const shareImage = data.cover
         </div>
 
         <NextRead next={next} prev={prev} class="mx-auto mt-10 max-w-[68ch]" />
+
+        <div class="mx-auto max-w-[68ch]"><ProfilePromo variant="path" /></div>
 
         <!--
           Email first, socials second.

@@ -1,0 +1,141 @@
+---
+/**
+ * A practice round for scam messages: read one, choose what to do, see why.
+ *
+ * Deliberately safe to use. There is no text input, no real brand, no link that
+ * goes anywhere, and nothing is stored or sent. Some rounds are harmless on
+ * purpose, so the lesson is "check", not "fear every message".
+ *
+ * Without JavaScript every round is shown as a list with its answer in a
+ * <details>, so the content still works and search engines can read it.
+ */
+interface Option { text: string; safe: boolean; why: string }
+interface Round { from: string; via: string; message: string; options: Option[] }
+
+interface Props { rounds: Round[] }
+const { rounds } = Astro.props;
+---
+
+<section class="scam-sim not-prose font-sans my-8 rounded-xl border border-default bg-subtle p-5" aria-label="Scam simulator" data-scam-sim>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="text-xs font-semibold uppercase tracking-wider text-muted">Safe practice · nothing is sent or saved</p>
+    <p class="text-sm font-semibold" data-progress hidden aria-live="polite"></p>
+  </div>
+  <ol class="m-0 list-none p-0">
+    {rounds.map((r, i) => (
+      <li data-round class="mt-4">
+        <p class="text-sm text-muted">Round {i + 1} · {r.via}</p>
+        <div class="sim-msg">
+          <p class="sim-from">{r.from}</p>
+          <p>{r.message}</p>
+        </div>
+        <p class="mt-4 font-semibold">What do you do?</p>
+        <div class="mt-2 grid gap-2" data-options hidden>
+          {r.options.map((o) => (
+            <button type="button" class="sim-opt" data-safe={o.safe ? '1' : '0'} data-why={o.why}>{o.text}</button>
+          ))}
+        </div>
+        <details class="mt-2" data-fallback>
+          <summary>Show the answer</summary>
+          {r.options.map((o) => <p>{o.safe ? '✓' : '✗'} <strong>{o.text}</strong> {o.why}</p>)}
+        </details>
+        <p class="sim-why" data-feedback role="status" hidden></p>
+        <button type="button" class="btn btn-outline btn-sm mt-3" data-next hidden>{i + 1 < rounds.length ? 'Next message →' : 'See my score →'}</button>
+      </li>
+    ))}
+  </ol>
+  <div data-result hidden class="mt-4" tabindex="-1">
+    <p class="text-2xl font-bold" data-score></p>
+    <p class="mt-2" data-verdict></p>
+    <button type="button" class="btn btn-outline btn-sm mt-3" data-restart>Play again</button>
+  </div>
+</section>
+
+<script>
+  // The site uses ClientRouter, so set up again after every soft navigation.
+  const initScamSimulators = () => document.querySelectorAll<HTMLElement>('[data-scam-sim]:not([data-ready])').forEach((sim) => {
+    sim.dataset.ready = '1';
+    const rounds = [...sim.querySelectorAll<HTMLElement>('[data-round]')];
+    const progress = sim.querySelector<HTMLElement>('[data-progress]')!;
+    const result = sim.querySelector<HTMLElement>('[data-result]')!;
+    let score = 0;
+
+    const show = (n: number, focus = true) => {
+      rounds.forEach((r, i) => (r.hidden = i !== n));
+      progress.hidden = n >= rounds.length;
+      progress.textContent = `${n + 1} of ${rounds.length}`;
+      result.hidden = n < rounds.length;
+      if (n < rounds.length) {
+        if (focus) rounds[n].querySelector<HTMLButtonElement>('.sim-opt')?.focus({ preventScroll: true });
+        return;
+      }
+      sim.querySelector('[data-score]')!.textContent = `${score} of ${rounds.length} safe choices`;
+      sim.querySelector('[data-verdict]')!.textContent =
+        score === rounds.length
+          ? 'Well done. Now hand the phone to someone you love and let them try.'
+          : 'Good. Each mistake here cost nothing, and you will remember it. Try again, then play it with your family.';
+      result.focus({ preventScroll: true });
+    };
+
+    const reset = (focus: boolean) => {
+      score = 0;
+      for (const r of rounds) {
+        r.querySelector<HTMLElement>('[data-fallback]')!.hidden = true;
+        r.querySelector<HTMLElement>('[data-options]')!.hidden = false;
+        r.querySelector<HTMLElement>('[data-feedback]')!.hidden = true;
+        r.querySelector<HTMLElement>('[data-next]')!.hidden = true;
+        r.querySelectorAll<HTMLButtonElement>('.sim-opt').forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('good', 'bad');
+        });
+      }
+      show(0, focus);
+    };
+
+    rounds.forEach((r, i) => {
+      const options = [...r.querySelectorAll<HTMLButtonElement>('.sim-opt')];
+      const feedback = r.querySelector<HTMLElement>('[data-feedback]')!;
+      const next = r.querySelector<HTMLButtonElement>('[data-next]')!;
+      options.forEach((b) =>
+        b.addEventListener('click', () => {
+          const safe = b.dataset.safe === '1';
+          if (safe) score += 1;
+          options.forEach((o) => {
+            o.disabled = true;
+            if (o.dataset.safe === '1') o.classList.add('good');
+          });
+          if (!safe) b.classList.add('bad');
+          feedback.textContent = `${safe ? '✓ Safe choice.' : '✗ That is the trap.'} ${b.dataset.why}`;
+          feedback.hidden = false;
+          next.hidden = false;
+          next.focus({ preventScroll: true });
+        }),
+      );
+      next.addEventListener('click', () => show(i + 1));
+    });
+    sim.querySelector('[data-restart]')!.addEventListener('click', () => reset(true));
+    reset(false);
+  });
+  initScamSimulators();
+  document.addEventListener('astro:page-load', initScamSimulators);
+</script>
+
+<style>
+  .scam-sim [hidden] { display: none !important; }
+  .sim-msg {
+    margin-top: 0.5rem; max-width: 30rem; padding: 0.9rem 1.1rem;
+    border: 1px solid rgb(128 140 160 / 0.35); border-radius: 0.3rem 1.1rem 1.1rem 1.1rem;
+    background: rgb(128 160 200 / 0.12); line-height: 1.5;
+  }
+  .sim-from { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .sim-opt {
+    min-height: 2.75rem; padding: 0.65rem 1rem; text-align: left; cursor: pointer;
+    border: 1px solid rgb(128 140 160 / 0.5); border-radius: 0.75rem; background: transparent; color: inherit;
+  }
+  .sim-opt:hover:not(:disabled) { border-color: #0078d4; }
+  .sim-opt:focus-visible { outline: 3px solid #0078d4; outline-offset: 2px; }
+  .sim-opt:disabled { cursor: default; }
+  .sim-opt.good { border: 2px solid #2e9e3f; background: rgb(46 158 63 / 0.14); }
+  .sim-opt.bad { border: 2px solid #d13438; background: rgb(209 52 56 / 0.14); }
+  .sim-why { margin-top: 0.75rem; font-weight: 600; line-height: 1.5; }
+</style>

@@ -1,7 +1,7 @@
 ---
 title: 'Azure AI Foundry Model Catalog: How to Choose the Right Model'
-description: 'A decision framework for the Foundry model catalog: LLMs vs SLMs, chat vs reasoning models, and specialized models, with real business use cases.'
-seoTitle: 'Choosing a Model in Azure AI Foundry'
+description: 'Which Azure AI Foundry model should you use? Compare LLMs, SLMs, reasoning, embedding, image and speech models, with a simple way to choose.'
+seoTitle: 'Azure AI Foundry Models: How to Choose'
 cover: './images/azure-ai-foundry-specialized-models.jpg'
 coverAlt: 'Azure AI Foundry specialized models diagram: image generation, video creation, speech synthesis, and multimodal analysis orchestrated by agents'
 highlight: 'Match the model to the job, not the other way around: SLMs like Phi-4 for classification and routing, LLMs like GPT-5 for open-ended generation, a reasoning model like Claude Opus 4.6 only for the multi-step cases that need it, an embedding model for retrieval, and single-purpose models for image, video, and speech. One pipeline can, and usually should, call five different models.'

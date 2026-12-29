@@ -232,6 +232,18 @@ export const TECH_ENTITIES: Record<string, TechEntity> = {
   codeql: { name: 'CodeQL', sameAs: ['https://codeql.github.com'] },
   bloc: { name: 'BLoC', sameAs: ['https://bloclibrary.dev'] },
   riverpod: { name: 'Riverpod', sameAs: ['https://riverpod.dev'] },
+  'cyber attack': {
+    name: 'Computer security',
+    sameAs: ['https://en.wikipedia.org/wiki/Computer_security'],
+  },
+  whatsapp: {
+    name: 'WhatsApp',
+    sameAs: ['https://www.whatsapp.com', 'https://en.wikipedia.org/wiki/WhatsApp'],
+  },
+  'upi fraud': {
+    name: 'Unified Payments Interface',
+    sameAs: ['https://en.wikipedia.org/wiki/Unified_Payments_Interface'],
+  },
 };
 
 /**

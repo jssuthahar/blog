@@ -150,5 +150,15 @@ const baseSchema = [
         googleClientId: GOOGLE_CLIENT_ID,
       });
     </script>
+    <script>
+      // ClientRouter parses the next page in a detached document. Chrome refuses
+      // to load media there and the <video> keeps that error once it is moved
+      // into the page, so it can never play. Loading it again clears the error.
+      document.addEventListener('astro:page-load', () => {
+        document.querySelectorAll('video').forEach((v) => {
+          if (v.error) v.load();
+        });
+      });
+    </script>
   </body>
 </html>

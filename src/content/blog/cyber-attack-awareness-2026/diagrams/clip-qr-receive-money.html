@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="clip.css"></head><body>
+<div class="phone"><div class="screen">
+  <div class="s" data-at="0,5"><div class="bar"><span class="dot">🙂</span>Sofa buyer</div>
+    <div class="bub pop" data-t="0.3">Hello, is the sofa still there?</div><div class="bub me pop" data-t="1.2">Yes, 500</div>
+    <div class="bub pop" data-t="2.1">Good! I will pay you right now.</div></div>
+  <div class="s" data-at="5,10"><div class="bar"><span class="dot">🙂</span>Sofa buyer</div>
+    <div class="bub pop" data-t="0.2">Scan this to RECEIVE your 500</div>
+    <div class="pop" data-t="1" id="qr" style="margin:20px auto 0;width:210px;height:210px"></div></div>
+  <div class="s" data-at="10,16"><div class="mid" style="text-align:center">You are about to<div class="big red">PAY 500</div>Enter your PIN<div style="font-size:34px;letter-spacing:.3em" class="pop" data-t="2">••••</div>
+    <div class="pad"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div></div>
+  <div class="s" data-at="16,21"><div class="mid"><h3>Your account</h3>Balance<div class="big red"><span data-pre="" data-count="1200,700">1,200</span></div>
+    <div class="file pop" data-t="1.8" style="margin:16px 0 0">500 sent to the "buyer"</div></div></div>
+  <div class="s" data-at="21,28"><div class="mid" style="text-align:center"><h3>Receive money</h3>Money comes in<div class="big green pop" data-t="0.4">No PIN</div>
+    <div class="btn g pop" data-t="1.2">Show YOUR own QR</div><div class="btn g pop" data-t="2">Check your balance</div><div class="btn g pop" data-t="2.8">Then hand over the sofa</div></div></div>
+</div></div>
+<div class="cap" data-at="0,5"><span class="tag">Step 1 · The friendly buyer</span><h1>"I will pay you now."</h1><p>You are selling a sofa. The buyer does not haggle. That should feel odd.</p></div>
+<div class="cap" data-at="5,10"><span class="tag">Step 2 · The QR code</span><h1>"Scan to receive."</h1><p>This is the lie. You scan a stranger's code to pay them, not to be paid.</p></div>
+<div class="cap" data-at="10,16"><span class="tag">Step 3 · The PIN</span><h1>Read the screen again.</h1><p>It says PAY. Your PIN is your signature for sending money out.</p></div>
+<div class="cap" data-at="16,21"><span class="tag">Step 4 · The theft</span><h1>Your money left.</h1><p>Nobody hacked the bank. You were tricked into approving it.</p></div>
+<div class="cap" data-at="21,28"><span class="tag g">Remember this</span><h1>Receiving money needs no PIN.</h1><p>If a PIN box appears, you are paying. Close the app and walk away.</p></div>
+<div class="brand">MSDEVBUILD · Learn. Think. Build.</div><div class="prog"></div>
+<script>
+// A decorative pattern, deliberately not a scannable code.
+let r = 7, h = ''; for (let i = 0; i < 169; i++) { r = (r * 73 + 41) % 997; h += `<i style="background:${r % 2 ? '#10243b' : '#fff'}"></i>`; }
+const q = document.getElementById('qr'); q.innerHTML = h; q.style.cssText += ';display:grid;grid-template-columns:repeat(13,1fr);border:10px solid #fff;outline:3px solid #d13438';
+window.DURATION = 28;</script><script src="clip.js"></script></body></html>

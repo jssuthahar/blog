@@ -15,7 +15,7 @@
  * are cleaned out on activate.
  */
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const STATIC_CACHE = `msdevbuild-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `msdevbuild-pages-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -104,6 +104,9 @@ self.addEventListener('fetch', (event) => {
   // Only ever handle same-origin GETs. Analytics, ads, Firestore, and every
   // other cross-origin call must pass straight through untouched.
   if (request.method !== 'GET') return;
+  // Video players ask for byte ranges and need a 206 back. A cached full copy
+  // is a 200, which Safari refuses to play, so the browser handles these itself.
+  if (request.headers.has('range')) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 

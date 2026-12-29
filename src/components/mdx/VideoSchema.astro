@@ -1,0 +1,30 @@
+---
+/**
+ * VideoObject structured data for videos hosted inside an article.
+ * The site-wide schema prop is built before the MDX renders, so an article's
+ * own clips describe themselves here. `transcript` must match words the reader
+ * can also find on the page.
+ */
+import { SITE } from '../../config';
+interface Props {
+  uploadDate: string;
+  videos: { name: string; description: string; src: string; poster: string; seconds: number; transcript?: string }[];
+}
+const { uploadDate, videos } = Astro.props;
+const abs = (p: string) => new URL(p, SITE.url).href;
+const graph = videos.map((v) => ({
+  '@type': 'VideoObject',
+  name: v.name,
+  description: v.description,
+  thumbnailUrl: [abs(v.poster)],
+  contentUrl: abs(v.src),
+  uploadDate,
+  duration: `PT${v.seconds}S`,
+  isFamilyFriendly: true,
+  isPartOf: { '@id': `${abs(Astro.url.pathname)}#article` },
+  ...(v.transcript && { transcript: v.transcript }),
+}));
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

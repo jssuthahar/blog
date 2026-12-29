@@ -1,5 +1,31 @@
 import { SITE, AUTHOR } from '../config';
+import { ATTACK_SIMULATIONS, type AttackStep } from './attack-simulations';
+import { SETTINGS_SIMULATIONS } from './settings-simulations';
 import { CATEGORIES, postUrl, stripAuthorNotes, type Post } from './posts';
+
+/**
+ * Components whose words live outside the post body, written out as text.
+ * Without this an assistant reading the Markdown sees an empty tag where the
+ * page shows twelve attacks and their solutions.
+ */
+function expandComponents(body: string): string {
+  const steps = (list: AttackStep[]) =>
+    list.map((s, i) => `${i + 1}. "${s.screen.join(' / ')}": ${s.behind}`).join('\n');
+  const attacks = () =>
+    ATTACK_SIMULATIONS.map(
+      (a) => `### ${a.name}\n\n**The attack**\n\n${steps(a.attack)}\n\n**The solution**\n\n${steps(a.solution)}\n\n**Remember:** ${a.rule}`,
+    ).join('\n\n');
+  const settings = (tag: string, set: string) => {
+    const sim = SETTINGS_SIMULATIONS[set as keyof typeof SETTINGS_SIMULATIONS];
+    if (!sim) return tag;
+    return sim.tasks.map((t) => `- **${sim.label}, ${t.name}:** ${t.screens.map((s) => s.tap).join(' > ')}. ${t.done}`).join('\n');
+  };
+  return body
+    // Imports only ever sit above the first line of prose in an MDX post.
+    .replace(/^(?:\s*import .+ from .+;[ \t]*\n)+/, '')
+    .replace(/^<SettingsSimulator set="(\w+)" \/>$/gm, settings)
+    .replace(/^<AttackSimulator\b[^>]*\/>$/gm, attacks).replace(/^<VideoSchema\b[\s\S]*?^\/>$/gm, '');
+}
 
 /**
  * A post as clean Markdown: title, metadata, highlight, body and FAQ.
@@ -39,5 +65,5 @@ export function postMarkdown(post: Post): string {
       data.faq.map(({ q, a }) => `### ${q}\n\n${a}`).join('\n\n')
     : '';
 
-  return `${frontmatter}${stripAuthorNotes(post.body ?? '')}${faq}\n`;
+  return `${frontmatter}${expandComponents(stripAuthorNotes(post.body ?? ''))}${faq}\n`;
 }

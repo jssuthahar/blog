@@ -30,6 +30,14 @@ const videos = ATTACK_SIMULATIONS.map((a) => ({
   description: `A short silent video with captions. It shows the attack step by step, then how to stop it. ${a.rule}`,
   transcript: `The attack. ${a.attack.map(line).join(' ')} The solution. ${a.solution.map(line).join(' ')} ${a.rule}`,
 }));
+/** The free lesson for each attack (SEC-101 on www.msdevbuild.com), offered after its solution. */
+const COURSE = 'https://www.msdevbuild.com/security/spot-and-stop-cyber-attacks/';
+const LESSON: Record<string, string> = {
+  'ghost-device': 'whatsapp-linked-device-scam', 'fake-robot-check': 'fake-captcha-attack', 'tap-your-card': 'tap-your-card-scam', 'merge-call': 'merge-call-scam',
+  'dial-this-code': 'call-forwarding-code-scam', 'fake-tower': 'fake-phone-tower-sms', 'sim-swap': 'sim-swap-attack', 'qr-sticker': 'qr-code-scam',
+  'ai-helper': 'fake-ai-extension', 'real-page-code': 'device-code-phishing', 'new-bank-details': 'invoice-bank-details-fraud', 'fake-helpdesk': 'fake-it-helpdesk',
+};
+for (const a of ATTACK_SIMULATIONS) if (!LESSON[a.id]) throw new Error(`AttackSimulator: no lesson for "${a.id}"`);
 const RISK = ['Safe', 'Careful', 'Danger', 'Lost'];
 ---
 
@@ -77,7 +85,10 @@ const RISK = ['Safe', 'Careful', 'Danger', 'Lost'];
         <video controls muted playsinline preload="none" width="1280" height="720" poster={videos[n].poster} src={videos[n].src} aria-label={`${a.name}: a ${videos[n].seconds}-second silent video with captions on screen`}></video>
         <p class="mt-2 text-sm text-muted">{videos[n].seconds} seconds, no sound. The same words are in the two steps above.</p>
       </div>
-      <p class="atk-rule" data-rule><strong>Remember:</strong> {a.rule}</p>
+      <div class="atk-rule" data-rule>
+        <p><strong>Remember:</strong> {a.rule}</p>
+        <p class="mt-2">Your turn: can you stop it yourself? <a href={`${COURSE}${LESSON[a.id]}/`}>Do the free lesson: {a.name}</a></p>
+      </div>
     </article>
   ))}
 
@@ -198,6 +209,7 @@ const RISK = ['Safe', 'Careful', 'Danger', 'Lost'];
   .r2 i:nth-child(-n + 2) { background: #e8710a; }
   .r3 i { background: #d13438; }
   .atk-rule { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 0.75rem; background: rgb(46 158 63 / 0.15); }
+  .atk-rule a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .atk-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1.25rem; }
   .atk-nav button:disabled { opacity: 0.4; cursor: default; }
   .atk-next { min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; background: #0067b8; color: #fff; font-weight: 700; cursor: pointer; }

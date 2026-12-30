@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ShareRow from '../components/ShareRow.astro';
 import PlatformSteps from '../components/PlatformSteps.astro';
 import { SITE, AUTHOR, PUSH } from '../config';
+import { MAIN_APP_URL } from '../lib/install';
 import { qrSvg } from '../lib/qr';
 
 /**
@@ -46,6 +47,10 @@ const benefits = [
 ];
 
 const faqs = [
+  {
+    q: 'Is there one app for the blog and the courses?',
+    a: 'Yes. The MSDEVBUILD app from www.msdevbuild.com opens the blog, the Azure courses and every other section. You can still install the blog on its own from this page.',
+  },
   {
     q: 'Is this from an app store?',
     a: 'No. It is a Progressive Web App — the site itself, installed by the browser. Nothing goes through Google Play or the App Store, and there is no account to create.',
@@ -99,27 +104,35 @@ const schema = [
 >
   <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
     <!-- ══════════════ Install ══════════════ -->
-    <section class="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+    <section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
       <div>
         <p class="eyebrow">Free app · No app store</p>
         <h1 class="display mt-2 text-[2rem] leading-tight sm:text-4xl">
           Install {SITE.title} on your device
         </h1>
         <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-          The whole library — Cloud, Azure, AI, GitHub Copilot, .NET, Flutter and Web —
-          as an app on your home screen. It installs from this page in one tap, reads
-          offline, and takes a fraction of the space of a store download.
+          One app opens this blog, the Azure courses, Python, AI and security from a single
+          icon. It is free and there is no app store.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" id="install-now" class="btn btn-accent">
+          <a href={MAIN_APP_URL} id="install-main" class="btn btn-accent">
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v11" /><path d="m8 11 4 4 4-4" /><path d="M5 20h14" />
             </svg>
-            <span id="install-now-label">Install app</span>
+            Install the app
+          </a>
+          <button type="button" id="install-now" class="btn btn-outline">
+            <span id="install-now-label">Install only the blog</span>
           </button>
-          <a href="#how" class="btn btn-outline">See the steps</a>
         </div>
+
+        {pushConfigured && (
+          <p class="mt-3 max-w-xl text-sm text-muted">
+            Want alerts for new articles on an iPhone or iPad? Apple allows them only from the
+            blog's own icon, so install the blog on its own.
+          </p>
+        )}
 
         <p id="install-status" role="status" aria-live="polite" class="mt-3 text-sm text-muted">
           Checking what your browser supports…
@@ -160,7 +173,7 @@ const schema = [
     <!-- ══════════════ Manual steps, per platform ══════════════ -->
     <section id="how" class="mt-14 scroll-mt-24 border-t border-default pt-8">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="display text-2xl sm:text-[1.75rem]">How to install</h2>
+        <h2 class="display text-2xl sm:text-[1.75rem]">How to install only the blog</h2>
         <p class="text-sm text-muted">Takes about ten seconds.</p>
       </div>
 
@@ -259,6 +272,7 @@ const schema = [
   import {
     currentPlatform,
     getInstallPrompt,
+    inMainApp,
     isIosSafari,
     onInstallStateChange,
     promptInstall,
@@ -279,8 +293,9 @@ const schema = [
     // Four states, each with an honest button: already installed, a real prompt
     // available, iOS (manual only), or a browser that cannot install at all.
     const render = () => {
-      if (isStandalone()) {
+      if (isStandalone() || inMainApp()) {
         button.hidden = true;
+        document.getElementById('install-main')!.hidden = true;
         status.textContent = "You're already using the installed app. Share the link below with someone else.";
         return;
       }
@@ -288,22 +303,22 @@ const schema = [
       button.hidden = false;
 
       if (getInstallPrompt()) {
-        label.textContent = 'Install app';
+        label.textContent = 'Install only the blog';
         status.textContent = 'Your browser can install it directly — one tap, no download.';
         return;
       }
 
       if (isIos()) {
-        label.textContent = 'Show me how';
+        label.textContent = 'Install only the blog';
         status.textContent = isIosSafari()
           ? 'Apple allows no install button — the three Safari steps are below.'
           : 'Open this page in Safari to add it to your Home Screen — Chrome on iOS cannot.';
         return;
       }
 
-      label.textContent = 'Show me how';
+      label.textContent = 'Install only the blog';
       status.textContent =
-        'This browser has no install button. Chrome, Edge or Brave can install it — or follow the steps below.';
+        'Works best in Chrome or Edge. The steps for each device are below.';
     };
 
     button.onclick = async () => {

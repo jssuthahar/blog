@@ -59,6 +59,21 @@ export function onInstallStateChange(handler: () => void): () => void {
   return () => window.removeEventListener(INSTALL_STATE_EVENT, handler);
 }
 
+/**
+ * The one MSDEVBUILD app (www.msdevbuild.com) opens every site, this one included. A browser can
+ * only install the site it is showing, so the Install buttons here lead to its install page.
+ */
+export const MAIN_APP_URL = 'https://www.msdevbuild.com/app/?from=blog';
+
+/** Opened from inside that app (its links carry ?source=msdb-app): never offer an install there. */
+export function inMainApp(): boolean {
+  const KEY = 'msdb-main-app';
+  try {
+    if (new URLSearchParams(location.search).get('source') === 'msdb-app') sessionStorage.setItem(KEY, '1');
+    return sessionStorage.getItem(KEY) === '1';
+  } catch { return false; }
+}
+
 /** Which set of manual steps applies to the device the visitor is holding. */
 export function currentPlatform(): 'ios' | 'android' | 'desktop' {
   if (isIos()) return 'ios';

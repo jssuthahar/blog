@@ -8,8 +8,8 @@
  * phone shows them the size they were drawn, and the installed app has no
  * address bar eating the top of a vertical frame.
  *
- * Four honest states, the same ones /install renders — installed, a real
- * browser prompt, iOS (manual steps only), or a browser that cannot install.
+ * The button leads to the one MSDEVBUILD app on www.msdevbuild.com, which opens
+ * the blog too; /install still offers the blog on its own.
  * The band removes itself entirely in the installed app: asking someone to
  * install what they are already using is how a site loses their trust.
  */
@@ -67,8 +67,8 @@ const {
 </section>
 
 <script>
-  import { getInstallPrompt, onInstallStateChange, promptInstall } from '../lib/install';
-  import { isIos, isStandalone } from '../lib/push';
+  import { inMainApp, MAIN_APP_URL, onInstallStateChange } from '../lib/install';
+  import { isStandalone } from '../lib/push';
   import { SITE } from '../config';
 
   let rerender: () => void = () => {};
@@ -84,35 +84,11 @@ const {
         const status = band.querySelector<HTMLElement>('[data-app-promo-status]');
         if (!button || !label || !status) continue;
 
-        if (isStandalone()) {
-          band.hidden = true;
-          continue;
-        }
-        band.hidden = false;
-
-        if (getInstallPrompt()) {
-          label.textContent = `Install the ${SITE.title} app`;
-          status.textContent = 'One tap — no store, no account, a few hundred kilobytes.';
-        } else if (isIos()) {
-          label.textContent = 'Add to Home Screen';
-          status.textContent = 'On iPhone and iPad this is three taps in Safari — the steps are on the install page.';
-        } else {
-          label.textContent = 'See how to install';
-          status.textContent = 'This browser has no install button. Chrome, Edge or Brave can do it in one tap.';
-        }
-
-        button.onclick = async () => {
-          if (!getInstallPrompt()) {
-            location.href = '/install/';
-            return;
-          }
-          const outcome = await promptInstall();
-          status.textContent =
-            outcome === 'accepted'
-              ? `Installed. Open ${SITE.title} from your home screen.`
-              : 'No problem — /install has it whenever you want it.';
-          button.hidden = outcome === 'accepted';
-        };
+        // Already in an installed app, this site's own or the main one.
+        band.hidden = isStandalone() || inMainApp();
+        label.textContent = `Install the ${SITE.title} app`;
+        status.textContent = 'One app for the blog, the Azure courses, Python, AI and more.';
+        button.onclick = () => { location.href = MAIN_APP_URL; };
       }
     };
 
